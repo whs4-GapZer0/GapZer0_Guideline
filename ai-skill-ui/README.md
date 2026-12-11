@@ -1,6 +1,6 @@
 # GapZer0 AI Assistant — Web UI MVP
 
-프레임워크·추가 백엔드 없이 HTML/CSS/JavaScript와 Python 정적 서버로 실행하는 발표용 UI다. 별도 `ai-skill-ui/` 디렉터리를 사용하여 기존 Skill·검색 알고리즘·원문·보고서와 분리했다. 기존 `assets/assessment/` 화면의 청록색 `#156b71`을 참고했으며 공식 브랜드색으로 주장하지 않는다.
+프레임워크나 추가 백엔드 없이 HTML/CSS/JavaScript와 Python 정적 서버로 실행하는 발표용 UI다. 별도 `ai-skill-ui/` 디렉터리를 사용하여 기존 Skill, 검색 알고리즘, 원문, 보고서와 분리했다. 기존 `assets/assessment/` 화면의 청록색 `#156b71`을 참고했으며 공식 브랜드색으로 주장하지 않는다.
 
 ## Public Demo URL
 
@@ -21,18 +21,18 @@ python -m http.server 8893 --bind 127.0.0.1
 ## 기능 / Demo Mode
 
 - Control 안내: IAM-C-01 / IAM-C-03 / HRS-C-01 및 조건부 PHY-C-02.
-- 이행계획: CON-C-01 목표·활동·원문 역할·조건·Evidence·Status·결정 사항.
+- 이행계획: CON-C-01 목표, 활동, 원문 역할, 조건, Evidence, Status, 결정 사항.
 - 실무 문서 초안: 공급자 도입 검토 및 공급자 관계 전 과정과 연결되는 9개 Control.
-- Source를 표시하고 실제 원문 경로를 표시하고 UI 내부의 해당 Control 원문 snapshot 링크를 제공한다. 이 링크는 Pages project base path에서도 상대경로로 동작한다.
+- Source와 실제 원문 경로를 표시하고 UI 내부의 해당 Control 원문 snapshot 링크를 제공한다. 이 링크는 Pages project base path에서도 상대경로로 동작한다.
 - 가이드라인 근거 / AI 제안 / 확인 필요 / 조직 결정 필요를 구분한다.
 
-**실시간 LLM 호출이 아니다.** 현재 API 키, Runtime API, 백엔드 검색, 조직정보 저장, Evidence 생성·GRC ingestion 기능이 없다. 사용자 입력을 외부로 보내거나 저장하지 않는다. 세 예시와 선택 기능이 정확히 일치하는 요청만 지원한다. 지원하지 않는 입력은 안내 메시지를 표시하고 결과를 생성하지 않는다.
+**실시간 LLM 호출이 아니다.** 현재 API 키, Runtime API, 백엔드 검색, 조직정보 저장, Evidence 생성과 GRC ingestion 기능이 없다. 사용자 입력을 외부로 보내거나 저장하지 않는다. 선택한 기능과 요청이 세 가지 예시 중 하나에 정확히 맞을 때만 결과를 표시한다. 지원하지 않는 입력은 안내 메시지를 표시하고 결과를 생성하지 않는다.
 
-Demo는 실제 검증된 시나리오와 Control source를 바탕으로 **새롭게 재구성한 표시 데이터**다. 기존 Runtime 응답 전문의 복사나 새로운 AI Runtime 실행 검증으로 해석하지 않는다. Evidence 목록은 필요한 자료 예시이며 확보된 증적이 아니다. Owner·Stakeholders는 원문 역할이며 조직의 실제 부서로 확정하지 않는다. 주기·기한·숫자·승인 기준은 조직 결정 필요로 남긴다. 인증·법적 충족을 판단하지 않는다.
+Demo는 실제 검증된 시나리오와 Control source를 바탕으로 **새롭게 재구성한 표시 데이터**다. 기존 Runtime 응답 전문의 복사나 새로운 AI Runtime 실행 검증으로 해석하지 않는다. Evidence 목록은 필요한 자료 예시이며 확보된 증적이 아니다. Owner와 Stakeholders는 원문 역할이며 조직의 실제 부서로 확정하지 않는다. 주기, 기한, 숫자, 승인 기준은 조직 결정 필요로 남긴다. 인증 및 법적 충족을 판단하지 않는다.
 
 ## 실제 Skill과의 관계 / 데이터 근거
 
-행동 규칙은 기존 `skill/SKILL.md` 및 `.codex/skills/gapzero-guide/SKILL.md`를 참조한다. 기존 Skill은 수정하지 않는다. `build-demo.py`는 canonical Index에서 각 후보의 경로를 찾고 실제 Control 원문의 이름·Domain·Class·목표·조건·역할·Implementation Guide·Evidence를 추출한다. 원문 요약을 근거 없이 생성하지 않고 해당 필드 텍스트를 그대로 표시한다. 원문 파일 SHA-256을 JSON에 기록한다.
+행동 규칙은 기존 `skill/SKILL.md` 및 `.codex/skills/gapzero-guide/SKILL.md`를 참조한다. 기존 Skill은 수정하지 않는다. `build-demo.py`는 canonical Index에서 각 후보의 경로를 찾고 실제 Control 원문의 이름, Domain, Class, 목표, 조건, 역할, Implementation Guide, Evidence를 추출한다. 원문 요약을 근거 없이 생성하지 않고 해당 필드 텍스트를 그대로 표시한다. 원문 파일 SHA-256을 JSON에 기록한다.
 
 - [실제 Codex Runtime 기록](../skill/tests/runtime-test-results.md): V01–V03 및 T01–T03.
 - [실제 Claude 대표 Runtime 기록](../claude-skill/tests/CLAUDE_PORT_VALIDATION.md): C01–C03. 사용자 제공 실제 실행 요약임을 유지한다.
@@ -49,7 +49,7 @@ python ai-skill-ui/build-demo.py
 
 1. 상단의 Demo Mode 및 실시간 AI 호출 없음 표시를 설명한다.
 2. ‘퇴사자 접근권한 회수’ 예시를 누르고 질문한다. 핵심/조건부 Control과 Source를 보여준다.
-3. ‘CON-C-01 이행계획’을 선택하고 목표·활동·역할·Evidence·조직 결정 사항을 보여준다.
+3. ‘CON-C-01 이행계획’을 선택하고 목표, 활동, 역할, Evidence, 조직 결정 사항을 보여준다.
 4. ‘클라우드 공급자 사전 보안검토’를 선택하고 문서 구조와 원문 근거/제안 구분을 보여준다.
 5. 하단에서 Framework→Guideline→AI Skill과 별도의 Chibbo→Evidence→GRC 관계를 설명한다.
 
